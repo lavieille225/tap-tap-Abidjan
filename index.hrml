@@ -1,0 +1,27 @@
+document.getElementById('temps').textContent=temps;
+    if(temps%8===0) nouvelleCible();
+    if(temps<=0) finir();
+  },1000);
+}
+
+function finir(){
+  enCours=false;
+  clearTimeout(tA); clearInterval(tB);
+  zone.innerHTML='';
+  document.getElementById('titre').textContent='Score : '+score;
+  document.getElementById('msg').textContent='Bats-moi si tu peux !';
+  document.getElementById('jouer').textContent='Rejouer';
+  document.getElementById('partager').style.display='inline-block';
+  document.getElementById('ecran').style.display='flex';
+  // ICI : tu pourras afficher une pub après chaque partie
+}
+
+document.getElementById('jouer').onclick = demarrer;
+document.getElementById('partager').onclick = () => {
+  const texte = 'J\'ai fait '+score+' points à Tap Tap Abidjan ! Bats-moi si tu peux !';
+  if(navigator.share){ navigator.share({title:'Tap Tap Abidjan', text:texte, url:location.href}); }
+  else { navigator.clipboard.writeText(texte+' '+location.href); alert('Message copié, colle-le sur tes réseaux !'); }
+};
+</script>
+</body>
+</html>
