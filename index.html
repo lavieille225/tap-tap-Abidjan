@@ -1,27 +1,79 @@
-document.getElementById('temps').textContent=temps;
+Tap Tap Abidjan - index.html
+Copie tout le code ci-dessous, puis colle-le dans ton fichier index.html sur GitHub, à la place de l'ancien contenu.
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap Tap Abidjan</title>
+<style>
+  body{margin:0;font-family:Arial,sans-serif;background:#ff8c00;color:#fff;text-align:center;}
+  h1{margin:10px 0 0;font-size:28px;}
+  #infos{font-size:20px;margin:8px;}
+  #zone{position:relative;width:92vw;height:60vh;margin:10px auto;background:#009e60;border-radius:16px;overflow:hidden;}
+  .cible{position:absolute;width:70px;height:70px;border-radius:50%;background:#fff;color:#ff8c00;font-size:34px;line-height:70px;font-weight:bold;}
+  button{font-size:20px;padding:12px 24px;border:none;border-radius:10px;margin:6px;}
+  #start{background:#fff;color:#009e60;}
+  #wave{background:#1dc3ff;color:#fff;text-decoration:none;display:inline-block;font-size:18px;padding:12px 20px;border-radius:10px;}
+</style>
+</head>
+<body>
+<h1 id="titre">Tap Tap Abidjan</h1>
+<div id="infos">Temps : <span id="temps">30</span> s | Score : <span id="score">0</span></div>
+<div id="msg">Touche les ronds le plus vite possible !</div>
+<div id="zone"></div>
+<button id="start" onclick="demarrer()">Jouer</button><br>
+<a id="wave" href="#" onclick="alert('Envoie ton soutien par Wave au 0708268502. Merci !');return false;">Soutiens-moi par Wave</a>
+
+<script>
+var score=0, temps=30, enCours=false, tA, tB;
+var zone=document.getElementById('zone');
+
+function demarrer(){
+  score=0; temps=30; enCours=true;
+  document.getElementById('score').textContent=score;
+  document.getElementById('temps').textContent=temps;
+  document.getElementById('titre').textContent='Tap Tap Abidjan';
+  document.getElementById('msg').textContent='Vas-y, touche !';
+  document.getElementById('start').style.display='none';
+  zone.innerHTML='';
+  nouvelleCible();
+  tB=setInterval(function(){
+    temps--;
+    document.getElementById('temps').textContent=temps;
     if(temps%8===0) nouvelleCible();
     if(temps<=0) finir();
   },1000);
+}
+
+function nouvelleCible(){
+  if(!enCours) return;
+  zone.innerHTML='';
+  var c=document.createElement('div');
+  c.className='cible';
+  c.textContent='+1';
+  c.style.left=Math.random()*(zone.clientWidth-70)+'px';
+  c.style.top=Math.random()*(zone.clientHeight-70)+'px';
+  c.onclick=function(){
+    if(!enCours) return;
+    score++;
+    document.getElementById('score').textContent=score;
+    nouvelleCible();
+  };
+  zone.appendChild(c);
+  clearTimeout(tA);
+  tA=setTimeout(nouvelleCible,1500);
 }
 
 function finir(){
   enCours=false;
   clearTimeout(tA); clearInterval(tB);
   zone.innerHTML='';
-  document.getElementById('titre').textContent='Score : '+score;
-  document.getElementById('msg').textContent='Bats-moi si tu peux !';
-  document.getElementById('jouer').textContent='Rejouer';
-  document.getElementById('partager').style.display='inline-block';
-  document.getElementById('ecran').style.display='flex';
-  // ICI : tu pourras afficher une pub après chaque partie
+  document.getElementById('titre').textContent='Fini !';
+  document.getElementById('msg').textContent='Ton score : '+score+'. Rejoue !';
+  document.getElementById('start').style.display='inline-block';
+  document.getElementById('start').textContent='Rejouer';
 }
-
-document.getElementById('jouer').onclick = demarrer;
-document.getElementById('partager').onclick = () => {
-  const texte = 'J\'ai fait '+score+' points à Tap Tap Abidjan ! Bats-moi si tu peux !';
-  if(navigator.share){ navigator.share({title:'Tap Tap Abidjan', text:texte, url:location.href}); }
-  else { navigator.clipboard.writeText(texte+' '+location.href); alert('Message copié, colle-le sur tes réseaux !'); }
-};
 </script>
 </body>
 </html>
